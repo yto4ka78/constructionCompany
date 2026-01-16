@@ -1,0 +1,122 @@
+@use "../../assets/styles/variables" as *;
+@use "../../assets/styles/mixins" as *;
+
+.footer {
+  background: $text-dark;
+  color: $bg-white;
+  padding: 2.5rem 0 $spacing-md;
+  margin-top: auto;
+  border-top: 3px solid $primary-color;
+}
+
+.container {
+  @include container;
+}
+
+.footerContent {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: $spacing-lg;
+  margin-bottom: $spacing-lg;
+}
+
+.footerSection {
+  @include flex-column;
+  gap: $spacing-sm;
+}
+
+.footerTitle {
+  font-size: 1.3rem;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-xs;
+  color: $bg-white;
+}
+
+.footerDescription {
+  line-height: $line-height-relaxed;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+}
+
+.sectionTitle {
+  font-size: 1.1rem;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-sm;
+  color: $bg-white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.footerList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  @include flex-column;
+  gap: $spacing-sm;
+}
+
+.footerLink {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: color $transition-fast;
+  font-size: 0.95rem;
+
+  &:hover {
+    color: $bg-white;
+    text-decoration: underline;
+  }
+}
+
+.contactItem {
+  display: flex;
+  gap: $spacing-sm;
+  align-items: flex-start;
+  margin-bottom: $spacing-sm;
+}
+
+.contactIcon {
+  font-size: 1.2rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.contactLabel {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 2px;
+  margin: 0;
+}
+
+.footerBottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: $spacing-md;
+  text-align: center;
+  margin-top: $spacing-md;
+}
+
+.copyright {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+// Responsive
+@include respond-to(sm) {
+  .footer {
+    padding: $spacing-xl 0 $spacing-md;
+  }
+
+  .footerContent {
+    grid-template-columns: 1fr;
+    gap: $spacing-lg;
+    margin-bottom: $spacing-lg;
+  }
+
+  .footerSection {
+    text-align: center;
+  }
+
+  .contactItem {
+    justify-content: center;
+  }
+}

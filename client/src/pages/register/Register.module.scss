@@ -1,0 +1,140 @@
+@use "../../assets/styles/variables" as *;
+@use "../../assets/styles/mixins" as *;
+
+.register {
+  min-height: 100vh;
+  padding: $spacing-xxl 0;
+  background: $bg-gradient;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  @include container;
+  max-width: 500px;
+  width: 100%;
+}
+
+.registerCard {
+  background: $bg-white;
+  padding: $spacing-xl;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+  border: 1px solid $border-color;
+}
+
+.registerHeader {
+  text-align: center;
+  margin-bottom: $spacing-xl;
+}
+
+.title {
+  @include page-title;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  margin-bottom: $spacing-sm;
+
+  &::after {
+    display: none;
+  }
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: $text-medium;
+  margin: 0;
+}
+
+.form {
+  @include flex-column;
+  gap: $spacing-md;
+}
+
+.formGroup {
+  @include flex-column;
+  gap: $spacing-xs;
+}
+
+.label {
+  font-weight: $font-weight-semibold;
+  color: $text-dark;
+  font-size: 0.95rem;
+}
+
+.input {
+  @include input-base;
+  width: 100%;
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+.errorMessage {
+  padding: $spacing-sm $spacing-md;
+  background: #fee;
+  color: #c33;
+  border-radius: $radius-sm;
+  border: 1px solid #fcc;
+  font-size: 0.9rem;
+  font-weight: $font-weight-medium;
+}
+
+.successMessage {
+  padding: $spacing-sm $spacing-md;
+  background: $success-bg;
+  color: $success-text;
+  border-radius: $radius-sm;
+  border: 1px solid $success-border;
+  font-size: 0.9rem;
+  font-weight: $font-weight-medium;
+  margin-bottom: $spacing-md;
+}
+
+.submitButton {
+  @include button-primary;
+  width: 100%;
+  margin-top: $spacing-sm;
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+.loginLink {
+  text-align: center;
+  margin-top: $spacing-md;
+  font-size: 0.9rem;
+  color: $text-medium;
+
+  p {
+    margin: 0;
+  }
+}
+
+.link {
+  color: $primary-color;
+  text-decoration: none;
+  font-weight: $font-weight-semibold;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Responsive
+@include respond-to(sm) {
+  .register {
+    padding: $spacing-lg 0;
+  }
+
+  .registerCard {
+    padding: $spacing-lg;
+  }
+
+  .title {
+    font-size: 1.8rem;
+  }
+}

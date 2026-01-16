@@ -1,0 +1,323 @@
+@use "../../assets/styles/variables" as *;
+@use "../../assets/styles/mixins" as *;
+
+.contact {
+  min-height: 100vh;
+  padding: $spacing-xxl 0;
+  background: $bg-gradient;
+}
+
+.container {
+  @include container;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: $spacing-xxl;
+}
+
+.headerContent {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.title {
+  @include page-title;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: $text-medium;
+  margin-top: $spacing-lg;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.content {
+  @include flex-column;
+  gap: $spacing-xxl;
+}
+
+.contactInfo {
+  width: 100%;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: $spacing-md;
+  margin-bottom: $spacing-xl;
+}
+
+.infoCard {
+  @include card;
+  padding: $spacing-md;
+  @include flex-column;
+  gap: $spacing-sm;
+  background: $bg-white;
+  height: 100%;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-lg;
+  }
+}
+
+.infoHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xs;
+}
+
+.infoContent {
+  @include flex-column;
+  gap: $spacing-xs;
+  flex: 1;
+}
+
+.infoIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: $primary-color;
+}
+
+.svgIcon {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.infoTitle {
+  font-size: 1rem;
+  font-weight: $font-weight-bold;
+  color: $text-dark;
+  margin: 0;
+}
+
+.phoneItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-bottom: $spacing-xs;
+
+  &:last-of-type {
+    margin-bottom: 0;
+  }
+}
+
+.phoneLabel {
+  font-size: 0.8rem;
+  color: $text-medium;
+  font-weight: $font-weight-normal;
+}
+
+.phoneNote {
+  font-size: 0.8rem;
+  color: $text-medium;
+  font-style: italic;
+  margin-top: $spacing-xs;
+  margin-bottom: 0;
+  line-height: 1.3;
+}
+
+.emailNote {
+  font-size: 0.8rem;
+  color: $text-medium;
+  font-style: italic;
+  margin-top: $spacing-xs;
+  margin-bottom: 0;
+  line-height: 1.3;
+}
+
+.mapLink {
+  display: inline-block;
+  margin-top: $spacing-xs;
+  color: $primary-color;
+  text-decoration: none;
+  font-weight: $font-weight-medium;
+  font-size: 0.85rem;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $secondary-color;
+    text-decoration: underline;
+  }
+}
+
+.hoursList {
+  @include flex-column;
+  gap: $spacing-xs;
+}
+
+.hoursItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-xs 0;
+  border-bottom: 1px solid $border-color;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.hoursDay {
+  font-weight: $font-weight-medium;
+  color: $text-dark;
+  font-size: 0.85rem;
+}
+
+.hoursTime {
+  color: $text-medium;
+  font-size: 0.85rem;
+}
+
+.infoText {
+  color: $text-medium;
+  line-height: $line-height-normal;
+  font-size: 0.9rem;
+  margin: 0;
+  font-style: normal;
+}
+
+.infoLink {
+  color: $primary-color;
+  text-decoration: none;
+  transition: color $transition-fast;
+  font-weight: $font-weight-medium;
+
+  &:hover {
+    color: $secondary-color;
+    text-decoration: underline;
+  }
+}
+
+.additionalInfo {
+  width: 100%;
+}
+
+.aboutSection {
+  margin-bottom: $spacing-xl;
+}
+
+.sectionTitle {
+  @include section-title;
+  margin-bottom: $spacing-lg;
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: $spacing-lg;
+  margin-bottom: $spacing-xl;
+}
+
+.feature {
+  @include card;
+  padding: $spacing-md;
+  @include flex-column;
+  gap: $spacing-sm;
+  background: $bg-white;
+  text-align: center;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+  }
+}
+
+.featureIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto $spacing-sm;
+  color: $primary-color;
+  background: rgba(44, 62, 80, 0.05);
+  border-radius: $radius-sm;
+  flex-shrink: 0;
+}
+
+.featureTitle {
+  font-size: 1.2rem;
+  font-weight: $font-weight-bold;
+  color: $text-dark;
+  margin: 0 0 $spacing-xs 0;
+}
+
+.featureText {
+  color: $text-medium;
+  line-height: $line-height-relaxed;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.imageCard {
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-md;
+  max-width: 800px;
+  margin: 0 auto;
+
+  &:hover .contactImage {
+    transform: scale(1.05);
+  }
+}
+
+.contactImage {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform $transition-normal;
+}
+
+// Responsive
+@include respond-to(md) {
+  .infoGrid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  .featuresGrid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+@include respond-to(sm) {
+  .contact {
+    padding: $spacing-lg 0;
+  }
+
+  .header {
+    margin-bottom: $spacing-lg;
+  }
+
+  .infoGrid {
+    grid-template-columns: 1fr;
+    gap: $spacing-md;
+  }
+
+  .featuresGrid {
+    grid-template-columns: 1fr;
+    gap: $spacing-md;
+  }
+
+  .infoCard {
+    padding: $spacing-md;
+  }
+
+  .feature {
+    padding: $spacing-md;
+  }
+
+  .sectionTitle {
+    font-size: 1.8rem;
+  }
+}

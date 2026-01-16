@@ -1,0 +1,193 @@
+@use "../../assets/styles/variables" as *;
+@use "../../assets/styles/mixins" as *;
+
+.actualites {
+  min-height: 100vh;
+  padding: $spacing-xxl 0;
+  background: $bg-gradient;
+}
+
+.container {
+  @include container;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: $spacing-xxl;
+}
+
+.title {
+  @include page-title;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: $text-medium;
+  margin-top: $spacing-lg;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xl;
+  flex-wrap: wrap;
+}
+
+.filterButton {
+  padding: 0.75rem $spacing-md;
+  border: 2px solid $border-color;
+  background: $bg-white;
+  color: $text-medium;
+  border-radius: $radius-full;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  transition: all $transition-fast;
+  font-size: 0.95rem;
+
+  &:hover {
+    border-color: $primary-color;
+    color: $primary-color;
+    transform: translateY(-2px);
+  }
+
+  &.active {
+    background: $primary-gradient;
+    border-color: transparent;
+    color: $bg-white;
+    box-shadow: $shadow-primary;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2.5rem;
+  margin-bottom: $spacing-xl;
+}
+
+.card {
+  @include card;
+  @include flex-column;
+
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: $shadow-xl;
+
+    .cardImage img {
+      transform: scale(1.15);
+    }
+  }
+}
+
+.cardImage {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-normal;
+  }
+}
+
+.category {
+  position: absolute;
+  top: $spacing-sm;
+  right: $spacing-sm;
+  background: $primary-gradient;
+  color: $bg-white;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $radius-xl;
+  font-size: 0.85rem;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.cardContent {
+  padding: $spacing-lg;
+  flex: 1;
+  @include flex-column;
+}
+
+.date {
+  font-size: 0.9rem;
+  color: $primary-color;
+  font-weight: $font-weight-semibold;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cardTitle {
+  font-size: 1.4rem;
+  font-weight: $font-weight-bold;
+  color: $text-dark;
+  margin-bottom: $spacing-sm;
+  line-height: $line-height-normal;
+  flex: 1;
+}
+
+.excerpt {
+  color: $text-medium;
+  line-height: $line-height-relaxed;
+  margin-bottom: $spacing-md;
+  flex: 1;
+}
+
+.readMore {
+  background: transparent;
+  border: none;
+  color: $primary-color;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  font-size: 1rem;
+  transition: color $transition-fast;
+  margin-top: auto;
+
+  &:hover {
+    color: $secondary-color;
+  }
+}
+
+.noResults {
+  text-align: center;
+  padding: $spacing-xxl $spacing-lg;
+  color: $text-medium;
+  font-size: 1.2rem;
+}
+
+// Responsive
+@include respond-to(sm) {
+  .actualites {
+    padding: $spacing-lg 0;
+  }
+
+  .header {
+    margin-bottom: $spacing-lg;
+  }
+
+  .filters {
+    margin-bottom: $spacing-lg;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: $spacing-lg;
+  }
+
+  .cardImage {
+    height: 200px;
+  }
+
+  .cardContent {
+    padding: $spacing-md;
+  }
+}

@@ -1,0 +1,149 @@
+@use "./variables" as *;
+
+// Flexbox utilities
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// Container
+@mixin container {
+  max-width: $breakpoint-lg;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+}
+
+// Section title with underline
+@mixin section-title {
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-lg;
+  color: $text-dark;
+  position: relative;
+  padding-bottom: $spacing-sm;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: $primary-gradient;
+    border-radius: 2px;
+  }
+}
+
+// Page title with centered underline
+@mixin page-title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: $font-weight-bold;
+  color: $text-dark;
+  margin-bottom: $spacing-sm;
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: $primary-gradient;
+    border-radius: 2px;
+  }
+}
+
+// Card styles
+@mixin card {
+  background: $bg-white;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-md;
+  transition: all $transition-fast;
+}
+
+@mixin card-hover {
+  transform: translateY(-8px);
+  box-shadow: $shadow-lg;
+}
+
+// Button styles
+@mixin button-primary {
+  padding: $spacing-sm 2.5rem;
+  background: $primary-gradient;
+  color: $bg-white;
+  border: none;
+  border-radius: $radius-full;
+  font-weight: $font-weight-semibold;
+  transition: all $transition-fast;
+  box-shadow: $shadow-primary;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $shadow-primary-hover;
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+// Input styles
+@mixin input-base {
+  padding: 0.875rem $spacing-sm;
+  border: 2px solid $border-color;
+  border-radius: $radius-sm;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all $transition-fast;
+  background: #fafafa;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    background: $bg-white;
+    box-shadow: 0 0 0 4px rgba(44, 62, 80, 0.1);
+  }
+}
+
+// Responsive
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == sm {
+    @media (max-width: $breakpoint-sm) {
+      @content;
+    }
+  } @else if $breakpoint == md {
+    @media (max-width: $breakpoint-md) {
+      @content;
+    }
+  } @else if $breakpoint == lg {
+    @media (max-width: $breakpoint-lg) {
+      @content;
+    }
+  }
+}
+
+// Text gradient
+@mixin text-gradient {
+  background: $primary-gradient;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
